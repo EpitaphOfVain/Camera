@@ -8,6 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o kamera.zip
+      - run: sed -i '/^import android.graphics.\*;/a import androidx.camera.core.Camera;' app/src/main/java/com/sade/kamera/MainActivity.java
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
